@@ -1,6 +1,8 @@
 This will walk you through the process of setting up a local, Nextcloud-integrated development setup for RDS-NG.
+
 Some hints:
-    - The Frontend hot reloads, the (python) backend doesn't. If you change Python code, you'll have to restart the `make dev-run`.
+
+*  The Frontend hot reloads, the (python) backend doesn't. If you change Python code, you'll have to restart the `make dev-run`.
 
 ### Directory structure
 make directories
