@@ -105,4 +105,7 @@ cd rds-ng/deployment/containers
 make dev-run
 ```
 
-5. Open the RDS App from NC. You **have** to use `localhost:8080`, your local IP won't work! NC tends to redirect you to the IP. If that happens, you'll have to replace the IP with `localhost`.
+5. Open the RDS App from NC.
+
+> [!WARNING]
+> You **have** to use `localhost:8080`, your local IP won't work! NC tends to redirect you to the IP. If that happens, you'll have to replace the IP with `localhost`.
