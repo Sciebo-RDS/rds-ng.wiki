@@ -59,7 +59,7 @@ docker exec -u 33 nextcloud /var/www/html/occ config:system:set overwritehost --
 ```
 
 
-Fix permissions:
+Fix apps folder permissions:
 
 ```
 (inside NC Container)
@@ -73,8 +73,8 @@ chown -R www-data:www-data custom_apps/
 
 2. In the NC Menu, go to Apps/Disabled Apps, enable RDS-ng
 
-3. Go to Settings/Security, add new OAUTH Client (don't the lose Client Secret!).
-    Redirect URL: `http://localhost:8080/apps/rdsng/main`
+3. Go to Settings/Security, add new OAUTH Client (don't lose the Client Secret!).
+    * Redirect URL: `http://localhost:8080/apps/rdsng/main`
 
 4. Go to Administration Settings -> RDS NG, set RDS NG URL to `http://localhost:8000`
 
@@ -86,13 +86,12 @@ chown -R www-data:www-data custom_apps/
 cp rds-ng/deployment/containers/env/examples/* rds-ng/deployment/containers/env
 ```
 
-- in `dev.frontend.env`: `RDS_INTEGRATION_DEFAULT_ROOT_PATH` should be commented out
-
 
 2. Set ClientID and Secret that you got when registering the OAUTH Client to  Nextcloud. (`dev.server.env`, `dev.frontend.env` etc)
-    `RDS_AUTHORIZATION_OAUTH2_CLIENT_ID` in `dev.frontend.env`
-    `RDS_AUTHORIZATION_OAUTH2_SECRETS_HOST` in `dev.server.env`
-    -> (Repository secrets/client IDs are set in the corresponding `dev.{repository}.env` files. To use these, you will have to register accounts at `test.osf.io` and `sandbox.zenodo.org` and create OAUTH Apps with them)
+    * `RDS_AUTHORIZATION_OAUTH2_CLIENT_ID` in `dev.frontend.env`
+    * `RDS_AUTHORIZATION_OAUTH2_SECRETS_HOST` in `dev.server.env`
+    * in `dev.frontend.env`: `RDS_INTEGRATION_DEFAULT_ROOT_PATH` should be commented out
+    * -> (Repository secrets/client IDs are set in the corresponding `dev.{repository}.env` files. To use these, you will have to register accounts at `test.osf.io` and `sandbox.zenodo.org` and create OAUTH Apps with them)
 
 
 3. Enter deployment directory
